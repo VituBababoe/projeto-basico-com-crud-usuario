@@ -1,7 +1,7 @@
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../database';
 
-export class Prato extends Model {
+export class Pratos extends Model {
   id!: number;
   nome!: string;
   cozinha!: string;
@@ -11,7 +11,7 @@ export class Prato extends Model {
   valor!: number;
 }
 
-Prato.init(
+Pratos.init(
   {
     id: {
       type: DataTypes.INTEGER,
@@ -45,8 +45,8 @@ Prato.init(
   },
   {
     sequelize,
-    modelName: 'Prato',
+    modelName: 'Pratos',
   }
 );
 
-export default Prato;
+export default Pratos;

@@ -1,12 +1,12 @@
 import { Router } from "express";
 import adaptRoute from "../../adapters/express-route-adapter";
-import authMiddleware from "../../middlewares/auth-middleware";
-import ListarPratoController from "../../controllers/prato/listar-pratos";
+import ListarPratosController from "../../controllers/prato/listar-pratos";
+import { authMiddleware } from "../../middlewares";
 
-export default (router: Router): void => {
-  /**
+export default (router:Router): void => {
+    /**
    * @swagger
-   * /api/prato/{id}:
+   * /api/pratos/{id}:
    *   get:
    *     summary: Retorna a lista de pratos
    *     tags: [Pratos]
@@ -18,20 +18,19 @@ export default (router: Router): void => {
    *         schema:
    *           type: integer
    *         required: false
-   *         description: Id dos pratos
+   *         description: The user id
    *     responses:
    *       200:
-   *         description: A lista de pratos foi retornada com sucesso
+   *         description: A lista de usuários foi retornada com sucesso
    *         content:
    *           application/json:
    *             schema:
    *               type: array
    *               items:
-   *                 $ref: '#/components/schemas/Prato'
+   *                 $ref: '#/#/components/schemas/Prato'
    */
-  router.get(
-    "/prato{/:id}",
-    authMiddleware,
-    adaptRoute(new ListarPratoController())
-  );
-};
+    router.get(
+        '/pratos{/:id}',
+        // authMiddleware,
+        adaptRoute(new ListarPratosController()))
+}

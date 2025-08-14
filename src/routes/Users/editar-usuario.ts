@@ -24,7 +24,7 @@ export default (router: Router): void => {
    *       content:
    *         application/json:
    *           schema:
-   *             $ref: '#/components/schemas/User'
+   *             $ref: '#/#/components/schemas/User'
    *     responses:
    *       200:
    *         description: O usuário foi atualizado com sucesso

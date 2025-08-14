@@ -1,5 +1,5 @@
 import { Controller, HttpRequest, HttpResponse } from "../../interfaces";
-import Prato from '../../models/prato-model'
+import Prato from '../../models/prato-models'
 export class CriarPratoController implements Controller {
     async handle(httpRequest: HttpRequest): Promise<HttpResponse> {
         const { nome, cozinha, descricao_resumida, descricao_detalhada, imagem, valor } = httpRequest.body;

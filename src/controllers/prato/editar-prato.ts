@@ -1,5 +1,5 @@
 import { Controller, HttpRequest, HttpResponse } from '../../interfaces';
-import Prato from '../../models/prato-model'
+import Prato from '../../models/prato-models'
 
 class EditarPratoController implements Controller {
     async handle(httpRequest: HttpRequest): Promise<HttpResponse> {
